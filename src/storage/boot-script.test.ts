@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 // The boot script Rust injects before the app: what it puts on the first
 // frame for an imported theme.
@@ -40,6 +40,7 @@ const remembered = (overrides: object = {}) => ({
 beforeEach(() => {
   document.head.replaceChildren();
   document.documentElement.removeAttribute("data-theme");
+  document.documentElement.removeAttribute("data-immersive");
 });
 
 describe("the boot script and an imported theme", () => {
@@ -88,6 +89,34 @@ describe("the boot script and the layout", () => {
       null,
     );
     expect(document.documentElement.getAttribute("data-layout")).toBe(shown);
+  });
+});
+
+describe("the boot script and Android's full screen", () => {
+  afterEach(() => {
+    delete (window as { TextusAndroid?: unknown }).TextusAndroid;
+  });
+
+  it("hides the system's bars before the first frame unless the setting is off", () => {
+    const calls: boolean[] = [];
+    (window as { TextusAndroid?: unknown }).TextusAndroid = {
+      setImmersive: (on: boolean) => calls.push(on),
+    };
+    const run = (settings: Record<string, unknown>) => {
+      new Function(BOOT_JS)();
+      (
+        window as unknown as { __textusBoot: (b: unknown, c: unknown) => void }
+      ).__textusBoot({ settings }, null);
+    };
+    // Unset is on: the default in prefs/settings-types.ts.
+    run({});
+    expect(calls).toEqual([true]);
+    expect(document.documentElement.hasAttribute("data-immersive")).toBe(true);
+
+    document.documentElement.removeAttribute("data-immersive");
+    run({ immersiveMode: false });
+    expect(calls).toEqual([true]);
+    expect(document.documentElement.hasAttribute("data-immersive")).toBe(false);
   });
 });
 

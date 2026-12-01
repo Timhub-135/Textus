@@ -200,6 +200,10 @@ export interface Settings {
   /// The window bar is a row of its own, naming the document in front; the
   /// tabs go in the row under it.
   titleRowShown: boolean;
+  /// Android: the system's bars and the phone's title row hidden, the page
+  /// taking the whole screen; a strip along the top brings the row back
+  /// (mobile/use-immersive.ts). Ignored where the bars can't be hidden.
+  immersiveMode: boolean;
   /// A plugin's file icon theme for the files and folders listed, as
   /// `<plugin id>#<theme id>`; "" for the app's own icons. Kept while its
   /// plugin is off, so turning it back on brings the icons back.
@@ -406,6 +410,7 @@ export const DEFAULT_SETTINGS: Settings = {
   imageAlign: "center",
   menuBarShown: false,
   titleRowShown: false,
+  immersiveMode: true,
   fileIconTheme: "",
   plainFrame: false,
   activityRail: true,

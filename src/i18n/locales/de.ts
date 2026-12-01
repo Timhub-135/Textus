@@ -1248,6 +1248,10 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   activityRailLabel: "Aktivitätsleiste einblenden",
   menuBarLabel: "Menüleiste anzeigen",
   titleRowLabel: "Titelleiste in eigener Zeile anzeigen",
+  immersiveModeLabel: "Vollbild",
+  immersiveModeHelp:
+    "Blendet die Systemleisten und die Titelleiste aus; nur das Dokument bleibt. Tippe oben auf den Streifen, um die Titelleiste wieder einzublenden.",
+  immersiveBarShow: "Titelleiste anzeigen",
   menuFile: "Datei",
   menuEdit: "Bearbeiten",
   menuFormat: "Format",

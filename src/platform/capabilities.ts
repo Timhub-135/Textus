@@ -32,6 +32,10 @@ export const caretStaysWhereTextWas = isIOSApp;
  *  first (mobile/back.ts). */
 export const hasSystemBack = isAndroidApp;
 
+/** The system's bars can be hidden, the page taking the whole screen: full
+ *  screen (platform/immersive.ts). iOS has no such bars to hide. */
+export const canHideSystemBars = isAndroidApp;
+
 /** More than one OS window, and windows as something the app manages
  *  (title, close, size, session restore). iOS has one fixed webview. */
 export const canUseWindows = isDesktopApp;

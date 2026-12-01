@@ -1176,6 +1176,10 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   activityRailLabel: "アクティビティバーを表示",
   menuBarLabel: "メニューバーを表示",
   titleRowLabel: "タイトルバーを独立した行に表示",
+  immersiveModeLabel: "フルスクリーン",
+  immersiveModeHelp:
+    "システムのバーとタイトルバーを隠して文書だけを表示します。上部の帯をタップすると、タイトルバーが戻ります。",
+  immersiveBarShow: "タイトルバーを表示",
   menuFile: "ファイル",
   menuEdit: "編集",
   menuFormat: "書式",

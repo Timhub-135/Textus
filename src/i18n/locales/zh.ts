@@ -1109,6 +1109,10 @@ export default {
   activityRailLabel: "显示图标栏",
   menuBarLabel: "显示菜单栏",
   titleRowLabel: "标题栏单独一行显示",
+  immersiveModeLabel: "全屏",
+  immersiveModeHelp:
+    "隐藏系统栏和标题栏，只保留文档。点顶部的横条，可重新显示标题栏。",
+  immersiveBarShow: "显示标题栏",
   menuFile: "文件",
   menuEdit: "编辑",
   menuFormat: "格式",

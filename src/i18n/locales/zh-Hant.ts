@@ -1111,6 +1111,10 @@ export default {
   activityRailLabel: "顯示圖示列",
   menuBarLabel: "顯示選單列",
   titleRowLabel: "標題列獨立一行顯示",
+  immersiveModeLabel: "全螢幕",
+  immersiveModeHelp:
+    "隱藏系統列和標題列，只保留文件。點頂端的橫條，可重新顯示標題列。",
+  immersiveBarShow: "顯示標題列",
   menuFile: "檔案",
   menuEdit: "編輯",
   menuFormat: "格式",

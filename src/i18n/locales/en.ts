@@ -1212,6 +1212,10 @@ type /name in a conversation to use one.
   activityRailLabel: "Show the activity bar",
   menuBarLabel: "Show the menu bar",
   titleRowLabel: "Show the title bar on its own row",
+  immersiveModeLabel: "Full screen",
+  immersiveModeHelp:
+    "Hides the system's bars and the title row, leaving the document. Tap the strip along the top to bring the title row back.",
+  immersiveBarShow: "Show the title row",
   // The app menu. The menu ids are the contract; these are only labels.
   menuFile: "File",
   menuEdit: "Edit",

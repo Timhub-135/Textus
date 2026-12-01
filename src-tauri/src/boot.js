@@ -70,6 +70,19 @@ window.__textusBoot = function (boot, themeCss) {
       );
     // The frame in the page's own colour (base.css), from the first frame.
     if (settings.plainFrame === true) root.setAttribute("data-plain-frame", "");
+    // Full screen on Android, on before the first frame: the window would
+    // otherwise open with the system's bars and drop them a moment later
+    // (mobile/use-immersive.ts applies the same once it runs, and the title
+    // row's going is the stylesheet's). Only a stored false is off; the
+    // default (prefs/settings-types.ts) is on.
+    if (
+      settings.immersiveMode !== false &&
+      window.TextusAndroid &&
+      window.TextusAndroid.setImmersive
+    ) {
+      root.setAttribute("data-immersive", "");
+      window.TextusAndroid.setImmersive(true);
+    }
     if ((tables.contentWidths || []).indexOf(settings.contentWidth) >= 0)
       root.setAttribute("data-content-width", settings.contentWidth);
     // But 1, the stylesheet's own default, and its preset (ui-sizes.css);

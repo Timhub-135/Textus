@@ -1,0 +1,119 @@
+name: Android immersive build
+
+# Builds the arm64 debug APK of the full-screen (immersive) branch on a runner
+# that has the Android SDK this fork has no local copy of, and puts it on the
+# `android-immersive` prerelease to download. This is the fork's build
+# channel, not the project's CI: `android-release.yml` wants the signing key
+# the fork doesn't have, and `ci.yml`'s android job runs only before a
+# release. The typecheck, lint, formatting and unit tests run here because
+# the machine that made the change can't run them.
+
+on:
+  push:
+    branches: [android-immersive]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer push replaces the older build.
+concurrency:
+  group: android-immersive
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      APK_DIR: src-tauri/gen/android/app/build/outputs/apk/universal/debug
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+          key: android-immersive
+
+      # Gradle's downloads: Maven Central has refused a cold run (429).
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock', 'package-lock.json', 'scripts/android-prepare.sh') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Gradle retries downloads with a back-off
+        run: |
+          mkdir -p ~/.gradle
+          cat >> ~/.gradle/gradle.properties <<'PROPS'
+          systemProp.org.gradle.internal.repository.max.retries=6
+          systemProp.org.gradle.internal.repository.initial.backoff=2000
+          PROPS
+
+      - run: npm ci
+
+      - name: Typecheck, lint, formatting and the checks that read the code
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run format:check
+          node scripts/check-code-shape.mjs
+          node scripts/check-design-values.mjs
+          node scripts/check-text-sizes.mjs
+          node scripts/check-cycles.mjs
+          node scripts/release-notes.mjs check
+
+      - name: The unit tests this change touches
+        run: |
+          npx vitest run \
+            src/platform/immersive.test.ts \
+            src/mobile/ImmersiveBar.test.tsx \
+            src/mobile/use-immersive.test.ts \
+            src/storage/boot-script.test.ts \
+            src/prefs/settings-store.test.tsx \
+            src/settings/pages/AppearancePage.test.tsx
+
+      # The runner image's SDK and newest NDK, as ci.yml's android job does.
+      - name: Generate the Android project (src-tauri/gen/android)
+        run: |
+          echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+          NDK_HOME="$ANDROID_NDK_LATEST_HOME" npx tauri android init --ci
+          sh scripts/android-prepare.sh
+
+      - name: Build the APK for arm64, debug
+        run: npx tauri android build --ci --debug --target aarch64 --apk
+
+      - name: Put the APK on the build release
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          # The commit in the name: a rebuild replaces its own file, and an
+          # older APK never passes for the newest while a CDN copy is warm.
+          name="Textus_${version}_android_arm64_debug_${GITHUB_SHA:0:7}.apk"
+          cp "$APK_DIR"/*.apk "$name"
+          if ! gh release view android-immersive > /dev/null 2>&1; then
+            gh release create android-immersive \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "Android full-screen build" \
+              --notes "Debug APK built by the android-immersive workflow for testing full screen on Android."
+          fi
+          gh release upload android-immersive "$name" --clobber
+          echo "APK: https://github.com/${{ github.repository }}/releases/download/android-immersive/$name"

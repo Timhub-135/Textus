@@ -1301,6 +1301,10 @@ export default {
   activityRailLabel: "Показывать панель действий",
   menuBarLabel: "Показывать строку меню",
   titleRowLabel: "Показывать заголовок отдельной строкой",
+  immersiveModeLabel: "Полноэкранный режим",
+  immersiveModeHelp:
+    "Скрывает системные панели и заголовок, оставляя только документ. Коснитесь полоски вверху, чтобы вернуть заголовок.",
+  immersiveBarShow: "Показывать заголовок",
   menuFile: "Файл",
   menuEdit: "Правка",
   menuFormat: "Формат",

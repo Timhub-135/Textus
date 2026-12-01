@@ -1299,6 +1299,10 @@ utiliser une.
   activityRailLabel: "Afficher la barre d'activité",
   menuBarLabel: "Afficher la barre de menus",
   titleRowLabel: "Afficher la barre de titre sur sa propre ligne",
+  immersiveModeLabel: "Plein écran",
+  immersiveModeHelp:
+    "Masque les barres du système et la barre de titre, pour ne laisser que le document. Touchez la bande en haut pour réafficher la barre de titre.",
+  immersiveBarShow: "Afficher la barre de titre",
   menuFile: "Fichier",
   menuEdit: "Édition",
   menuFormat: "Format",

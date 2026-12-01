@@ -1,0 +1,65 @@
+/* Full screen (Settings › Appearance › Full screen): Android's status and
+   navigation bars are hidden by the app (src-tauri/android/MainActivity.kt,
+   platform/immersive.ts); here the phone's title row goes too, so the page
+   is the whole screen. The handle along the top (mobile/ImmersiveBar.tsx)
+   brings the row back, over the page, and the next tap anywhere but the row
+   takes it away again. */
+
+/* The row away: the page starts at the top, clearing only the camera's
+   cutout - the insets are the cutout's while the bars are hidden
+   (MainActivity.kt), so --safe-top is that and nothing else. */
+:root[data-window-chrome="mobile"][data-immersive]:not([data-immersive-bar])
+  .window-bar {
+  display: none;
+}
+
+/* The row over the page, where the handle asked for it: the document under
+   it doesn't move down and back for each look at the row. */
+:root[data-window-chrome="mobile"][data-immersive][data-immersive-bar]
+  .window-bar {
+  position: fixed;
+  top: 0;
+  right: var(--safe-right, 0px);
+  left: var(--safe-left, 0px);
+  z-index: var(--z-phone-page);
+  background: var(--ui-frame-fill) fixed;
+}
+
+/* The text comes up the 44pt the row took, keeping the cutout's room: the
+   row's own rule (editor.css) counts a bar that isn't there. In both
+   states, so showing the row doesn't push the document down. */
+:root[data-window-chrome="mobile"][data-immersive]
+  .main-pane:not(:has(> .tab-bar))
+  :is(.editor-content:not(.typewriter-active), .source-view .cm-scroller) {
+  padding-top: calc(var(--safe-top) + 2rem);
+}
+
+/* The handle: a short line along the top edge, under the cutout, a
+   fingertip's area around it. Above the page and its tabs - it is the one
+   way back to the row - and under a sheet, which is later in the page. */
+:root[data-window-chrome="mobile"] .immersive-bar {
+  position: fixed;
+  top: calc(var(--safe-top, 0px) + 4px);
+  left: 50%;
+  z-index: var(--z-phone-page);
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  transform: translateX(-50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-window-chrome="mobile"] .immersive-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 4px;
+  border-radius: var(--shape-pill);
+  background: var(--ui-muted);
+  opacity: 0.4;
+  transform: translate(-50%, -50%);
+}

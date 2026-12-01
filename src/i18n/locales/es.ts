@@ -1288,6 +1288,10 @@ para usar una.
   activityRailLabel: "Mostrar la barra de actividad",
   menuBarLabel: "Mostrar la barra de menús",
   titleRowLabel: "Mostrar la barra de título en su propia fila",
+  immersiveModeLabel: "Pantalla completa",
+  immersiveModeHelp:
+    "Oculta las barras del sistema y la barra de título, de modo que solo quede el documento. Toca la franja de arriba para recuperar la barra de título.",
+  immersiveBarShow: "Mostrar la barra de título",
   menuFile: "Archivo",
   menuEdit: "Edición",
   menuFormat: "Formato",

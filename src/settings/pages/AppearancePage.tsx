@@ -8,7 +8,7 @@ import { InterfaceSizeRow } from "../sections/interface-size";
 import { ThemeSection, ThemesTab } from "../sections/theme";
 import { Select } from "../../engine/controls/Select";
 import { appDrawsWindowFrame } from "../../platform/window-chrome";
-import { canUseWindows } from "../../platform/capabilities";
+import { canHideSystemBars, canUseWindows } from "../../platform/capabilities";
 import { useFileIconThemes } from "../../plugins/contributions/file-icon-themes";
 
 /** Appearance › Basics: light or dark, the editor's theme (and a link to the Themes
@@ -99,6 +99,14 @@ export function AppearancePage({
             label={t.classicLookLabel}
             checked={isClassicLook(settings)}
             onChange={(on) => setSettings(classicLookChange(on, settings))}
+          />
+        )}
+        {canHideSystemBars && (
+          <ToggleRow
+            label={t.immersiveModeLabel}
+            help={t.immersiveModeHelp}
+            checked={settings.immersiveMode}
+            onChange={(on) => setSettings({ immersiveMode: on })}
           />
         )}
       </SettingsGroup>

@@ -23,6 +23,7 @@ import { writeThemeStyle } from "../engine/tokens/appearance";
 import { fadeLook, lookCanFade } from "../engine/motion/look-fade";
 import { flushSync } from "react-dom";
 import { useFileIconThemeChoice } from "../plugins/contributions/file-icon-themes";
+import { useImmersive } from "../mobile/use-immersive";
 import {
   CUSTOM_CSS_STYLE_ID,
   USER_THEME_STYLE_ID as STYLE_ID,
@@ -292,6 +293,9 @@ export function AppearanceSync(): null {
   useApplyAppearance(settings, setSettings);
   useEffect(() => holdTransitionsOnThemeChange(), []);
   useEffect(() => commitLookChangesWith(commitInFade), []);
+  // Full screen (Settings' immersiveMode): Android's bars away, and the
+  // phone's title row with them (mobile/use-immersive.ts, styles/immersive.css).
+  useImmersive(settings.immersiveMode);
   useFileIconThemeChoice(settings.fileIconTheme);
   return null;
 }

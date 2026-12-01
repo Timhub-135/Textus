@@ -8,7 +8,7 @@ import { CornerStacks } from "../engine/controls/CornerToast";
 import { Suspense } from "react";
 import { AppDialogHost } from "../engine/controls/app-dialog";
 import { WindowBar } from "./frame/WindowBar";
-import { hasDocumentsList } from "../platform/capabilities";
+import { canHideSystemBars, hasDocumentsList } from "../platform/capabilities";
 import {
   CreateTabPage,
   PluginTabPage,
@@ -35,6 +35,7 @@ import { Sidebar } from "./frame/Sidebar";
 import { DocumentIslands } from "./islands/DocumentIslands";
 import { ClosePrompt } from "./ClosePrompt";
 import { DraftRestoredToast, WordImportNotice, ZenExit } from "./AppNotices";
+import { ImmersiveBar } from "../mobile/ImmersiveBar";
 import { OnboardingLayers } from "./OnboardingLayers";
 import { QuickPickSlot } from "../engine/controls/QuickPickSlot";
 import { PluginFormSlot } from "../plugins/views/PluginFormSlot";
@@ -79,6 +80,10 @@ function App() {
   const docs = useWindowDocuments({ shell, settings, t });
   const wiring = useWindowWiring({ shell, docs, settings, setSettings, t });
   const phone = usePhoneLayout();
+  // Full screen: Android's bars and the phone's title row away, the page
+  // taking the screen. Applied with the appearance (theme/apply-appearance.ts);
+  // here only what is drawn for it.
+  const fullScreen = canHideSystemBars && settings.immersiveMode;
 
   const { tutorial, settingsOpening, pendingClose } = shell;
   const { draftsRestoredCount, setDraftsRestoredCount, wordImported } = shell;
@@ -311,6 +316,9 @@ function App() {
           <NoticeHost />
 
           {zenMode && <ZenExit onExit={() => setZenMode(false)} t={t} />}
+          {/* A tablet keeps its title row (it is the frame's tabs and
+              menus), so only a phone gets the strip that brings it back. */}
+          {fullScreen && phone && <ImmersiveBar t={t} />}
 
           <CornerStacks
             start={

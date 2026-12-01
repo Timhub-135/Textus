@@ -1271,6 +1271,10 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   activityRailLabel: "Mostrar a barra de atividade",
   menuBarLabel: "Mostrar a barra de menus",
   titleRowLabel: "Mostrar a barra de título numa linha própria",
+  immersiveModeLabel: "Tela cheia",
+  immersiveModeHelp:
+    "Oculta as barras do sistema e a barra de título, deixando apenas o documento. Toque na faixa no topo para trazer a barra de título de volta.",
+  immersiveBarShow: "Mostrar a barra de título",
   menuFile: "Arquivo",
   menuEdit: "Editar",
   menuFormat: "Formatar",

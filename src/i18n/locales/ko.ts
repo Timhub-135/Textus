@@ -1162,6 +1162,10 @@ ${AI_NAME}에게 주는 글쓰기 지침으로, 모든 문서에 적용됩니다
   activityRailLabel: "활동 막대 표시",
   menuBarLabel: "메뉴 막대 표시",
   titleRowLabel: "제목 표시줄을 별도 줄에 표시",
+  immersiveModeLabel: "전체 화면",
+  immersiveModeHelp:
+    "시스템 막대와 제목 표시줄을 숨기고 문서만 남깁니다. 위쪽의 띠를 탭하면 제목 표시줄이 다시 나타납니다.",
+  immersiveBarShow: "제목 표시줄 표시",
   menuFile: "파일",
   menuEdit: "편집",
   menuFormat: "서식",

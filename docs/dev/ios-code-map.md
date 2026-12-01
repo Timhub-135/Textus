@@ -21,7 +21,7 @@ what the system can do follows the platform.**
   place of the tab row (#772 and #774 were taken back in 1.4.8 for this).
 - **Capability:** what differs by system is asked only through
   `src/platform/capabilities.ts` (`hasSystemBack`, `canPickImageFile`,
-  `hasTextusAi`, the safe area...). `isAndroidApp` isn't exported, and the
+  `canHideSystemBars`, `hasTextusAi`, the safe area...). `isAndroidApp` isn't exported, and the
   files that may read `isIOSApp` are listed with their reasons in
   `src/platform/ios-gates.test.ts`; a new one needs a reason there.
 - **A phone's two menus:** ☰ is the app and its files (new, open, save,
@@ -147,6 +147,7 @@ On Linux you can only run `cargo check`. The C code in dependencies such as `rin
 
 The phone draws in Textus's own design language - the desktop's cards, capsule buttons, rounded menus, the theme's fonts and colours, the dialogs' motion - and changes only size and layout: 44pt touch targets, a drawer, sheets along the bottom edge, pages pushed in Settings. It does not imitate UIKit's look (square rows, grouped grey pages, system blue).
 
+- **Full screen (Android):** **Settings › Appearance › Full screen** (on by default) hides the system's bars (`src-tauri/android/MainActivity.kt`, told by `platform/immersive.ts`) and, on a phone, the title row (`mobile/styles/immersive.css`): the page is the whole screen and keeps clear only of the camera's cutout. A tap on the short handle along the top shows the title row over the page, and the next tap anywhere else puts it away (`mobile/ImmersiveBar.tsx`). Android shows its bars for a moment on an edge swipe; the page's insets stay the cutout's through it, so nothing moves. A tablet keeps its title row - the frame's row is its tabs and menus.
 - **Edge to edge:** the page runs under the status bar and the Home indicator (`viewport-fit=cover`, kept by `platform/mobile-viewport.ts`, and `contentInsetAdjustmentBehavior = .never` in `KeyboardFit.swift`) and keeps clear of them with `env(safe-area-inset-*)`. The title row is `--mobile-top` tall: `--safe-top` plus the 44pt `--mobile-bar`; whatever cleared the row clears both. Scrims and full-screen surfaces cover the strips themselves, so the top of the screen is always the app's.
 - **Motion:** iOS WebKit hands an animation to Core Animation only when its curve is a cubic, so on iOS the springs are the cubic fallbacks (`motion.css`); `CADisableMinimumFrameDurationOnPhone` in `Info.ios.plist` lets them run at 120 Hz.
 - **Styles:** All in `src/mobile/styles/`, imported through `index.css` (from `main.tsx`). The desktop style sheets are not touched. The rules are at the top of `index.css`: every selector starts with `:root[data-window-chrome="mobile"]`. This prefix gives the rules enough specificity to win over the desktop rules without depending on load order (the editor styles are in a lazy-loaded chunk and arrive after the main entry). The prefix is set only while the phone layout is in use, upright or on its side; rules for a touch tablet too start with `:root[data-touch]` (iOS and Android, set with the platform in `platform/window-chrome.ts`). Interface Size's steps are in `src/engine/tokens/ui-sizes.css` (desktop and tablet) and `ui-sizes-phone.css`; on a phone or tablet the system's text size picks the step (`theme/system-text-size.ts`), and an upright tablet at Extra Large or Largest takes the phone's layout (`platform/phone-layout.ts`). Files are split by area:
@@ -154,7 +155,7 @@ The phone draws in Textus's own design language - the desktop's cards, capsule b
   - `sidebar.css`: the drawer and 44pt rows;
   - `chrome.css`: dialogs, menus, the find bar and the tab bar;
   - `editor.css`: a light theme-colored background for whole-node selection instead of ProseMirror's default #8cf blue outline, the table "+" bars, and the code block language;
-  - `quick-ask-dock.css`, `composer.css`, `settings.css`.
+  - `quick-ask-dock.css`, `composer.css`, `settings.css`, `immersive.css`
 
   Styles for components that exist only on phones (`DocumentList`) sit next to the component.
 
