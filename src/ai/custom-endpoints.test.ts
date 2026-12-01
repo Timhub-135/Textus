@@ -58,7 +58,7 @@ describe("custom endpoints in the provider lists", () => {
       writingModels: { "custom:b1": "m" },
     };
     expect(settingsWithout(settings, "custom:b1")).toEqual({
-      aiProvider: "openai",
+      aiProvider: "deepseek",
       writingProvider: "",
       agentModels: { openai: "gpt-6-luna" },
       writingModels: {},

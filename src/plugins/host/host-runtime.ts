@@ -4,6 +4,7 @@ import apiEditor from "./runtime/host-api-editor.js?raw";
 import apiData from "./runtime/host-api-data.js?raw";
 import apiRemote from "./runtime/host-api-remote.js?raw";
 import handlers from "./runtime/host-handlers.js?raw";
+import platform from "./runtime/platform.js?raw";
 
 /**
  * The plugin host's runtime: the `textus` API a plugin's code is given, run
@@ -13,11 +14,14 @@ import handlers from "./runtime/host-handlers.js?raw";
  * Plain JavaScript in parts, joined here inside one function, so what the
  * parts share stays out of the plugin's reach. Its declared types are kept
  * in step by textus-types.test.ts; the joined text is linted as one script.
+ * `platform` first: the plugin's code may need what it fills
+ * (runtime/platform.js).
  */
 export const HOST_RUNTIME = [
   "/* global createEndpoint, localized, __textusText */",
   "(function () {",
   '"use strict";',
+  platform,
   core,
   apiUi,
   apiEditor,

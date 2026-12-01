@@ -333,6 +333,21 @@ describe("closing the window", () => {
   });
 });
 
+describe("the AI services this build offers", () => {
+  it("falls back to DeepSeek for a provider that isn't one of them", () => {
+    expect(normaliseSettings({ aiProvider: "openai" }).aiProvider).toBe(
+      "deepseek",
+    );
+    expect(normaliseSettings({ aiProvider: "moonshot" }).aiProvider).toBe(
+      "moonshot",
+    );
+    // Writing help follows the chat's again rather than a service gone.
+    expect(
+      normaliseSettings({ writingProvider: "openai" }).writingProvider,
+    ).toBe("");
+  });
+});
+
 describe("language", () => {
   it("falls back to English for a language it doesn't know", () => {
     expect(normaliseSettings({ language: "it" }).language).toBe("en");
