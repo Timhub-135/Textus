@@ -22,10 +22,6 @@ vi.mock("../../ai/writing/inline-sources", () => ({
   TEXTUS_SOURCE: "textus",
   useInlineSources: () => [],
 }));
-vi.mock("../sections/search-service", () => ({
-  useSearchServiceStatus: () => null,
-  SearchServiceSection: () => null,
-}));
 vi.mock("../sections/skills", () => ({
   WritingConventionsRow: () => (
     <div className="settings-row">

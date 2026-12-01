@@ -50,6 +50,7 @@ import {
   type DocLetterSpacing,
   LETTER_SPACING_BY,
   PANDOC_ARGS_FORMATS,
+  AI_PROVIDERS,
 } from "./settings-values";
 
 /** Saved settings read back whole: a missing, ill-typed or unknown value
@@ -156,8 +157,13 @@ function readSettings(parsed: Raw | null): Settings {
         typeof parsed.languageChosen === "boolean"
           ? parsed.languageChosen
           : DEFAULT_SETTINGS.languageChosen,
+      // This build offers a few services (settings-values.ts): a settings
+      // file from a full build - synced from a computer, or written before
+      // the choice was cut - falls back rather than leaving a picker on a
+      // provider that isn't there.
       aiProvider:
-        typeof parsed.aiProvider === "string" && parsed.aiProvider
+        typeof parsed.aiProvider === "string" &&
+        AI_PROVIDERS.includes(parsed.aiProvider)
           ? parsed.aiProvider
           : DEFAULT_SETTINGS.aiProvider,
       agentModels: stringMap(parsed.agentModels),
@@ -170,8 +176,11 @@ function readSettings(parsed: Raw | null): Settings {
             ]),
           )
         : {},
+      // "" follows the chat's provider; a stored one this build doesn't
+      // offer follows it again.
       writingProvider:
-        typeof parsed.writingProvider === "string"
+        typeof parsed.writingProvider === "string" &&
+        AI_PROVIDERS.includes(parsed.writingProvider)
           ? parsed.writingProvider
           : "",
       writingModels: stringMap(parsed.writingModels),

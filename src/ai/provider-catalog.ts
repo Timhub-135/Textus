@@ -1,14 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { ai, type WebSearchStatus } from "../platform/ipc";
-import { useSettings, useSettingsIfAny } from "../prefs/SettingsContext";
+import { useSettings } from "../prefs/SettingsContext";
 import { PROVIDER_CATALOG } from "../platform/bindings/ai";
+import { AI_PROVIDERS } from "../prefs/settings-values";
 import { chosenModel } from "./chosen-model";
 import { createSubscribers } from "../utils/store";
-import {
-  useCustomEndpoints,
-  useFollowEndpointChoices,
-  withCustomEndpoints,
-} from "./custom-endpoints";
 
 /** Structural facts about each AI provider, as the backend's catalog
  *  (ai/catalog.rs) has them, generated with the bindings. */
@@ -28,8 +24,13 @@ export interface ProviderCatalogEntry {
   knownModels: readonly string[];
 }
 
-/** The catalog, checked against that shape here. */
-const CATALOG: readonly ProviderCatalogEntry[] = PROVIDER_CATALOG;
+/** The catalog, checked against that shape here, cut to this build's
+ *  services (prefs/settings-values.ts): the other providers' code stays,
+ *  but nothing lists, offers or asks for one, and the user's own endpoints
+ *  go with them - no other API can be set up in this build. */
+const CATALOG: readonly ProviderCatalogEntry[] = PROVIDER_CATALOG.filter(
+  (entry) => AI_PROVIDERS.includes(entry.id),
+);
 
 /// The catalog entry for the provider selected in Settings, or undefined while
 /// loading. A component that already holds the catalog should `find` itself
@@ -40,13 +41,10 @@ export function useActiveProvider(): ProviderCatalogEntry | undefined {
   return catalog.find((entry) => entry.id === settings.aiProvider);
 }
 
-/// The providers, in the catalog's order, each saved custom endpoint one of
-/// them. The same array while the endpoints are: lists of providers are
-/// effect dependencies.
+/// The providers this build offers (settings-values.ts), in the catalog's
+/// order. One array for every list, so lists of providers are stable.
 export function useProviderCatalog(): readonly ProviderCatalogEntry[] {
-  const endpoints = useCustomEndpoints();
-  useFollowEndpointChoices(useSettingsIfAny()?.settings.agentModels ?? {});
-  return useMemo(() => withCustomEndpoints(CATALOG, endpoints), [endpoints]);
+  return CATALOG;
 }
 
 /** Fired when a search service's key is saved or cleared; a key isn't a

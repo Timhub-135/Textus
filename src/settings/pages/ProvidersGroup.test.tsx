@@ -51,16 +51,9 @@ vi.mock("../sections/provider-auth", () => ({
     <div>detail of {entry.id}</div>
   ),
 }));
-vi.mock("../sections/custom-provider", () => ({
-  CustomProviderPanel: () => <div>custom form</div>,
-}));
 vi.mock("../sections/agent", () => ({
   ModelListRow: () => null,
   useModelListShown: () => false,
-}));
-vi.mock("../../ai/custom-endpoints", () => ({
-  isCustomEntry: () => false,
-  useCustomEndpoints: () => [],
 }));
 
 const scrolled = vi.fn();
@@ -84,7 +77,7 @@ function draw(extra: Partial<SettingsPageProps> = {}, setSettings = vi.fn()) {
   return { view, props, setSettings };
 }
 
-it("lists connected hosted providers first, each with its state, then the local one, custom endpoints last", () => {
+it("lists connected hosted providers first, each with its state, then the local one", () => {
   state.connected = {
     c: { oauth: true, apiKey: false },
     b: { oauth: false, apiKey: true },
@@ -100,7 +93,6 @@ it("lists connected hosted providers first, each with its state, then the local 
     `C${en.providerStateOauth}`,
     `A${en.providerStateNone}`,
     "OLLAMA",
-    en.customEndpointAdd,
   ]);
 });
 

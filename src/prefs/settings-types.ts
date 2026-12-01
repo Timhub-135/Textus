@@ -368,7 +368,7 @@ export const DEFAULT_SETTINGS: Settings = {
   imagePicgoEndpoint: "http://127.0.0.1:36677/upload",
   imageUploadEndpoint: "",
   imageUploadUrlField: "url",
-  aiProvider: "openai",
+  aiProvider: "deepseek",
   writingProvider: "",
   writingModels: {},
   agentModels: {},

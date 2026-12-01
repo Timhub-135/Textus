@@ -14,10 +14,6 @@ import {
 } from "../../ai/revision/revision-display";
 import type { TextKey } from "../../i18n/strings";
 import { SettingRow, ToggleRow } from "../sections/controls";
-import {
-  SearchServiceSection,
-  useSearchServiceStatus,
-} from "../sections/search-service";
 import { WritingConventionsRow } from "../sections/skills";
 import { Select } from "../../engine/controls/Select";
 import {
@@ -27,7 +23,9 @@ import {
 
 /**
  * Settings › Textus AI › Chat & writing, from what is used most to what is
- * set once: the chat, research (with its search service), writing help.
+ * set once: the chat, research, writing help. No search service to set up:
+ * this build's providers have none of their own and no other API is offered
+ * (prefs/settings-values.ts).
  */
 export function ChatWritingPage({
   t,
@@ -37,7 +35,6 @@ export function ChatWritingPage({
   marginAvailable,
 }: SettingsPageProps) {
   const sources = useInlineSources();
-  const searchStatus = useSearchServiceStatus();
   return (
     <>
       <SettingsGroup title={t.modelUseChat}>
@@ -109,7 +106,6 @@ export function ChatWritingPage({
             checked={settings.researchCheckClaims}
             onChange={(v) => setSettings({ researchCheckClaims: v })}
           />
-          {searchStatus && <SearchServiceSection t={t} status={searchStatus} />}
         </SettingsGroup>
       )}
 

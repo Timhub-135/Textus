@@ -8,7 +8,6 @@ import type { Strings } from "../../i18n/strings";
 import { AI_NAME } from "../../i18n/names";
 import { localizedLabel } from "../../ai/provider-connection";
 import { writingProviderOf } from "../../prefs/settings-types";
-import { ImageModelSection } from "../sections/image-model";
 import { AgentModelSection, WritingModelSection } from "../sections/agent";
 import { Select } from "../../engine/controls/Select";
 import { useTextusAi } from "../../ai/TextusAiSwitch";
@@ -18,8 +17,9 @@ import { orderProviders } from "../../ai/provider-order";
 
 /**
  * Settings › Textus AI › Models: the master switch, then the model each use
- * takes - chat, writing help, images - on one row each: its provider and its
- * model together; then the providers, to sign in to one. A provider not
+ * takes - chat, writing help - on one row each: its provider and its model
+ * together; then the providers, to sign in to one. Pictures are not offered:
+ * this build's services don't make them (prefs/settings-values.ts). A provider not
  * connected yet has a Connect… beside its row that selects it in the list
  * below. With Textus AI off the rest shows dimmed.
  */
@@ -62,7 +62,6 @@ function ModelChoices({ t }: { t: Strings }) {
         lead={<ProviderChoice t={t} use="writing" />}
         trail={<Connect t={t} provider={writing} />}
       />
-      <ImageModelSection t={t} />
     </SettingsGroup>
   );
 }

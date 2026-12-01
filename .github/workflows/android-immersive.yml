@@ -1,16 +1,17 @@
 name: Android immersive build
 
-# Builds the arm64 debug APK of the full-screen (immersive) branch on a runner
-# that has the Android SDK this fork has no local copy of, and puts it on the
+# Builds the arm64 debug APK of this fork's branches on a runner that has the
+# Android SDK the fork has no local copy of, and puts it on the
 # `android-immersive` prerelease to download. This is the fork's build
 # channel, not the project's CI: `android-release.yml` wants the signing key
 # the fork doesn't have, and `ci.yml`'s android job runs only before a
 # release. The typecheck, lint, formatting and unit tests run here because
-# the machine that made the change can't run them.
+# the machine that made the change can't run them, and so does the check
+# that the app asks for file access and the network and nothing else.
 
 on:
   push:
-    branches: [android-immersive]
+    branches: [android-immersive, android-lite]
   workflow_dispatch:
 
 permissions:
@@ -81,15 +82,8 @@ jobs:
           node scripts/check-cycles.mjs
           node scripts/release-notes.mjs check
 
-      - name: The unit tests this change touches
-        run: |
-          npx vitest run \
-            src/platform/immersive.test.ts \
-            src/mobile/ImmersiveBar.test.tsx \
-            src/mobile/use-immersive.test.ts \
-            src/storage/boot-script.test.ts \
-            src/prefs/settings-store.test.tsx \
-            src/settings/pages/AppearancePage.test.tsx
+      - name: The unit tests
+        run: npm run test
 
       # The runner image's SDK and newest NDK, as ci.yml's android job does.
       - name: Generate the Android project (src-tauri/gen/android)
@@ -100,6 +94,46 @@ jobs:
 
       - name: Build the APK for arm64, debug
         run: npx tauri android build --ci --debug --target aarch64 --apk
+
+      # This fork's promise: the app asks for file access and the network,
+      # and for nothing to be granted at run time but file access. The
+      # merged manifest is what the APK will carry - the app's own and the
+      # plugins' - so a dependency that grows a permission fails here, before
+      # an APK is published.
+      - name: Check the app asks for nothing but file access and the network
+        run: |
+          manifest=$(find src-tauri/gen/android/app/build/intermediates \
+            -name AndroidManifest.xml -path '*merged*' | head -1)
+          if [ -z "$manifest" ]; then
+            echo "::error::no merged manifest found to check"
+            exit 1
+          fi
+          echo "merged manifest: $manifest"
+          python3 - "$manifest" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+
+          ns = "{http://schemas.android.com/apk/res/android}"
+          root = ET.parse(sys.argv[1]).getroot()
+          # The self-defined one AndroidX adds for its own receivers: never
+          # shown, never granted - not a permission the user meets.
+          permissions = sorted(
+              name
+              for name in (el.get(ns + "name") for el in root.findall("uses-permission"))
+              if name and not name.startswith("com.catvinci.textus.")
+          )
+          print("permissions:", permissions)
+          allowed = {
+              "android.permission.INTERNET",
+              "android.permission.MANAGE_EXTERNAL_STORAGE",
+              "android.permission.READ_EXTERNAL_STORAGE",
+              "android.permission.WRITE_EXTERNAL_STORAGE",
+          }
+          extra = [name for name in permissions if name not in allowed]
+          if extra:
+              print("::error::the app now asks for", extra)
+              sys.exit(1)
+          PY
 
       - name: Put the APK on the build release
         run: |
@@ -113,7 +147,7 @@ jobs:
               --target "$GITHUB_SHA" \
               --prerelease \
               --title "Android full-screen build" \
-              --notes "Debug APK built by the android-immersive workflow for testing full screen on Android."
+              --notes "Debug APK built by this fork's Android workflow: full screen, and DeepSeek and Kimi as the only AI services."
           fi
           gh release upload android-immersive "$name" --clobber
           echo "APK: https://github.com/${{ github.repository }}/releases/download/android-immersive/$name"

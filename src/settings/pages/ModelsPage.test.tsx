@@ -9,9 +9,6 @@ import { ModelsPage } from "./ModelsPage";
 import { AiOffFence } from "./AiOffFence";
 import { pageProps } from "./types";
 
-vi.mock("../sections/image-model", () => ({
-  ImageModelSection: () => <div className="settings-row">Images row</div>,
-}));
 vi.mock("../sections/agent", () => ({
   AgentModelSection: ({
     rowLabel,
@@ -118,7 +115,7 @@ it("AiOffFence draws nothing of its own while Textus AI is on, a line and a fiel
   expect(document.querySelector("fieldset")!.disabled).toBe(true);
 });
 
-it("holds the three model rows, then the Providers group, below the switch; there is no Providers page", () => {
+it("holds the two model rows, then the Providers group, below the switch; there is no Providers page", () => {
   render(
     <SettingsProvider>
       <Page />
@@ -128,7 +125,6 @@ it("holds the three model rows, then the Providers group, below the switch; ther
     screen.getByRole("switch", { name: /Textus AI/ }),
     screen.getByText(en.modelUseChat),
     screen.getByText(en.modelUseWriting),
-    screen.getByText("Images row"),
     document.querySelector(".providers-stub")!,
   ];
   order.slice(1).forEach((el, i) => {

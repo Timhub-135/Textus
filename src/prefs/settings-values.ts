@@ -12,6 +12,12 @@ export type ThemeMode = "system" | "light" | "dark";
 /// A provider catalog id ("openai", "anthropic", "custom", ...). Not a closed
 /// union: the catalog, fetched at runtime, decides which exist.
 export type AiProvider = string;
+
+/** The AI services this build offers, in the catalog's order: DeepSeek and
+ *  Moonshot's Kimi. Every provider list and picker reads it, and the
+ *  settings' migration turns any other id into the first, so a build can
+ *  ship fewer services than the catalog has. */
+export const AI_PROVIDERS: readonly AiProvider[] = ["deepseek", "moonshot"];
 /** How wide the text column runs: "auto" widens with the window, "standard"
  *  keeps the classic fixed measure, "full" uses the whole pane. */
 export type ContentWidth = "auto" | "standard" | "full";

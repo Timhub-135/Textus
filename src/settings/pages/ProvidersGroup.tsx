@@ -12,28 +12,23 @@ import {
 } from "../../ai/provider-connection";
 import { useSettingsConnected } from "../sections/provider-connection";
 import { ProviderAuthPanel } from "../sections/provider-auth";
-import { CustomProviderPanel } from "../sections/custom-provider";
 import { ModelListRow, useModelListShown } from "../sections/agent";
 import { SettingsGroup } from "./SettingsGroup";
 import { SettingRow } from "../sections/controls";
 import "./providers-page.css";
 import { useProviderAsk } from "../provider-target";
 import { ChevronIcon } from "../../engine/controls/icons";
-import { PlusIcon } from "../../engine/controls/icons";
-import { isCustomEntry, useCustomEndpoints } from "../../ai/custom-endpoints";
-
-/** What the list has picked to add a custom endpoint, in place of an id. */
-const NEW_ENDPOINT = "";
 
 /**
  * The Providers group of Settings › Textus AI › Models: every provider in a
  * list - connected hosted ones first, the local ones after them, each with
  * its state - and beside it the one picked: how to sign in or its key, its
- * address, and its models; the user's own endpoints at the end. Which
- * provider each use takes is chosen in "Models in use" above; picking one
- * here changes none of that, but a provider just connected offers itself for
- * the chat. On a phone the list and the detail are two screens, as the app's
- * other list and detail pages are.
+ * address, and its models. This build offers a few services only
+ * (prefs/settings-values.ts, ai/provider-catalog.ts), and no endpoint of the
+ * user's own. Which provider each use takes is chosen in "Models in use"
+ * above; picking one here changes none of that, but a provider just connected
+ * offers itself for the chat. On a phone the list and the detail are two
+ * screens, as the app's other list and detail pages are.
  */
 export function ProvidersGroup({
   t,
@@ -62,14 +57,13 @@ export function ProvidersGroup({
       ?.scrollIntoView({ block: "start", behavior: scrollBehavior() });
     consume();
   }, [ask, consume]);
-  const adding = picked === NEW_ENDPOINT;
   const entry =
-    adding || picked === null
+    picked === null
       ? undefined
       : (catalog.find((e) => e.id === picked) ?? catalog[0]);
   const ordered = orderProviders(catalog, (e) => isSetUp(connected[e.id]));
   const showList = !phone || picked === null;
-  const showDetail = !!(entry || adding);
+  const showDetail = !!entry;
   return (
     <SettingsGroup title={t.providersGroup}>
       <div ref={box} className="providers-page" data-phone={phone || undefined}>
@@ -101,20 +95,6 @@ export function ProvidersGroup({
                 )}
               </button>
             ))}
-            {/* The user's own endpoints are listed above with the rest. */}
-            <button
-              type="button"
-              className="tx-list-item providers-item"
-              aria-current={adding || undefined}
-              onClick={() => setPicked(NEW_ENDPOINT)}
-            >
-              <span className="provider-logo" aria-hidden="true">
-                <PlusIcon />
-              </span>
-              <span className="tx-truncate providers-item-name">
-                {t.customEndpointAdd}
-              </span>
-            </button>
           </div>
         )}
         {showDetail && (
@@ -129,16 +109,17 @@ export function ProvidersGroup({
                 {t.providersGroup}
               </button>
             )}
-            <ProviderDetail
-              key={entry?.id ?? NEW_ENDPOINT}
-              t={t}
-              entry={entry}
-              connected={entry && connected[entry.id]}
-              chatProvider={settings.aiProvider}
-              onUseForChat={(id) => setSettings({ aiProvider: id })}
-              onStatusChange={() => entry && refreshConnected(entry)}
-              onPicked={(id) => setPicked(id ?? catalog[0]?.id ?? null)}
-            />
+            {entry && (
+              <ProviderDetail
+                key={entry.id}
+                t={t}
+                entry={entry}
+                connected={connected[entry.id]}
+                chatProvider={settings.aiProvider}
+                onUseForChat={(id) => setSettings({ aiProvider: id })}
+                onStatusChange={() => refreshConnected(entry)}
+              />
+            )}
           </div>
         )}
       </div>
@@ -148,8 +129,7 @@ export function ProvidersGroup({
 
 const isSetUp = (state?: ConnectedState) => !!(state?.oauth || state?.apiKey);
 
-/** One provider: its name and state, how it is reached, its models. With
- *  no `entry`, a custom endpoint being added. */
+/** One provider: its name and state, how it is reached, its models. */
 function ProviderDetail({
   t,
   entry,
@@ -157,25 +137,19 @@ function ProviderDetail({
   chatProvider,
   onUseForChat,
   onStatusChange,
-  onPicked,
 }: {
   t: Strings;
-  entry?: ProviderCatalogEntry;
+  entry: ProviderCatalogEntry;
   connected?: ConnectedState;
   /** The provider the chat takes now. */
   chatProvider: string;
   onUseForChat: (id: string) => void;
   onStatusChange: () => void;
-  /** Moves the list to an endpoint just saved, or off one removed. */
-  onPicked: (id: string | null) => void;
 }) {
-  const custom = !entry || isCustomEntry(entry);
   // Its state is said on its sign-in row; one with nothing to sign in to
   // says it here instead.
-  const status =
-    entry?.keyOptional && !custom ? t.providerNoKeyRequired : undefined;
-  const listShown = useModelListShown(entry?.id ?? NEW_ENDPOINT);
-  const endpoint = useCustomEndpoints().find((e) => e.id === entry?.id);
+  const status = entry.keyOptional ? t.providerNoKeyRequired : undefined;
+  const listShown = useModelListShown(entry.id);
   // Just connected here, and the chat is on another provider: offered once,
   // for the chat to take it.
   const setUp = isSetUp(connected);
@@ -185,10 +159,10 @@ function ProviderDetail({
     if (setUp && !wasSetUp.current) setOffer(true);
     wasSetUp.current = setUp;
   }, [setUp]);
-  const offered = offer && setUp && !!entry && entry.id !== chatProvider;
+  const offered = offer && setUp && entry.id !== chatProvider;
   return (
     <div className="providers-detail">
-      {offered && entry && (
+      {offered && (
         <SettingsGroup>
           <SettingRow label={localizedLabel(entry, t)}>
             <button
@@ -202,23 +176,14 @@ function ProviderDetail({
         </SettingsGroup>
       )}
       <SettingsGroup title={status}>
-        {custom || !entry ? (
-          <CustomProviderPanel
-            t={t}
-            endpoint={endpoint}
-            onSaved={onPicked}
-            onRemoved={() => onPicked(null)}
-          />
-        ) : (
-          <ProviderAuthPanel
-            t={t}
-            entry={entry}
-            connected={connected}
-            onStatusChange={onStatusChange}
-          />
-        )}
+        <ProviderAuthPanel
+          t={t}
+          entry={entry}
+          connected={connected}
+          onStatusChange={onStatusChange}
+        />
       </SettingsGroup>
-      {listShown && entry && !custom && (
+      {listShown && (
         <SettingsGroup title={t.providerModelsGroup}>
           <ModelListRow t={t} provider={entry.id} />
         </SettingsGroup>
