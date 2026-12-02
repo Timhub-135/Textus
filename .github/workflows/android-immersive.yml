@@ -71,6 +71,18 @@ jobs:
 
       - run: npm ci
 
+      # A runner is a new machine every time: without this, Android's Gradle
+      # makes a fresh debug key in ~/.android, so every build's APK is signed
+      # by a different certificate and the phone refuses it as an update. The
+      # key is kept on this release (a debug key, not a release one) and
+      # fetched first; the step after the build saves it when it is new.
+      - name: Use the one debug key the release keeps
+        run: |
+          mkdir -p ~/.android
+          gh release download android-immersive \
+            --pattern debug.keystore --dir ~/.android --clobber 2>/dev/null ||
+            echo "::warning::no saved debug keystore yet: this build's key is a new one, saved after it."
+
       - name: Typecheck, lint, formatting and the checks that read the code
         run: |
           npm run typecheck
@@ -151,3 +163,14 @@ jobs:
           fi
           gh release upload android-immersive "$name" --clobber
           echo "APK: https://github.com/${{ github.repository }}/releases/download/android-immersive/$name"
+
+      - name: Keep this build's debug key for the next one
+        run: |
+          if gh release view android-immersive --json assets \
+            -q '.assets[].name' | grep -qx debug.keystore; then
+            echo "the release already keeps a debug key"
+            exit 0
+          fi
+          cp ~/.android/debug.keystore debug.keystore
+          gh release upload android-immersive debug.keystore
+          echo "::warning::this APK is signed by a new debug key; uninstall any earlier build once, then later ones update it."
