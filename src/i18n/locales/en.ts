@@ -757,6 +757,11 @@ type /name in a conversation to use one.
   settingsSearchNoMatches: "No settings match.",
   settingsViewGroup: "View",
   settingsMdDisplayGroup: "Display",
+  markdownOpenModeLabel: "Markdown files open in",
+  markdownOpenModeHelp:
+    "Reading mode opens them read-only; the padlock in the title bar allows changes, and that choice is remembered for the file.",
+  markdownOpenEdit: "Editing mode",
+  markdownOpenRead: "Reading mode",
   settingsToolsGroup: "Tools",
   settingsMdTypingGroup: "Typing",
   viewModeLabel: "Editing view",
@@ -1473,6 +1478,9 @@ type /name in a conversation to use one.
   showHiddenFilesLabel: "Show hidden files and folders",
   showHiddenFilesHint:
     "Names that start with a dot. Only the file tree lists them.",
+  twoLineFileNamesLabel: "Show file names on two lines",
+  twoLineFileNamesHelp:
+    "A long name wraps to a second line instead of being cut off; every row is then two lines tall.",
   autosaveLabel: "Save automatically",
   settingsFileSummary: "Import or export the app’s settings and AI history",
   settingsFileExport: "Export…",

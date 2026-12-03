@@ -18,6 +18,9 @@ import {
   type HelpDoc,
 } from "./doc-tabs";
 import { setTabJump } from "../editor/tab-jump";
+import { keptReadOnly, openReadOnly } from "./read-only";
+import { isDocumentName } from "../files/document-name";
+import { basename } from "../utils/path";
 import { lastCaret, lastScroll } from "./last-places";
 import { keptTabsRestored, readKeptTabs, type KeptTab } from "./reload-tabs";
 import { takeWindowSession } from "./launch-window";
@@ -69,6 +72,9 @@ interface StartupRestoreOptions {
   ) => Promise<void>;
   /** Reopened documents come back at the caret they were left at. */
   restoreCarets: boolean;
+  /** Settings: Markdown opens read-only (reading mode) unless a file was
+   *  left the other way. */
+  markdownDefaultRead: boolean;
   /** Nothing to open: the start page instead of a blank document. */
   launchStartPage: boolean;
   startTutorial: (tabId: string) => void;
@@ -80,6 +86,7 @@ interface StartupRestoreOptions {
 async function keptTab(
   kept: KeptTab,
   language: string,
+  markdownDefaultRead: boolean,
 ): Promise<Partial<DocTab> | null> {
   const shape = {
     path: kept.path,
@@ -96,7 +103,13 @@ async function keptTab(
   if (!kept.path) return null;
   try {
     const { content, diskMtime } = await readDocFromDisk(kept.path);
-    return { ...shape, content, savedContent: content, diskMtime };
+    // Opened the way it was left, else as Settings opens Markdown.
+    const readOnly = openReadOnly(
+      keptReadOnly(kept.path),
+      isDocumentName(basename(kept.path)),
+      markdownDefaultRead,
+    );
+    return { ...shape, content, savedContent: content, diskMtime, readOnly };
   } catch {
     return null;
   }
@@ -167,7 +180,9 @@ export function useStartupRestore(options: StartupRestoreOptions): void {
       if (kept) {
         opts.stopTutorial();
         const docs = await Promise.all(
-          kept.tabs.map((tab) => keptTab(tab, opts.language)),
+          kept.tabs.map((tab) =>
+            keptTab(tab, opts.language, opts.markdownDefaultRead),
+          ),
         );
         const active = docs[kept.active];
         if (active?.path) restoreCaret(active.path, active.diskMtime ?? null);

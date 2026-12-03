@@ -719,6 +719,11 @@ ${AI_NAME}에게 주는 글쓰기 지침으로, 모든 문서에 적용됩니다
   settingsSearchNoMatches: "일치하는 설정이 없습니다.",
   settingsViewGroup: "보기",
   settingsMdDisplayGroup: "표시",
+  markdownOpenModeLabel: "Markdown 파일을 여는 모드",
+  markdownOpenModeHelp:
+    "읽기 모드에서는 읽기 전용으로 엽니다. 제목 표시줄의 자물쇠로 변경을 허용할 수 있고, 그 선택은 파일별로 기억됩니다.",
+  markdownOpenEdit: "편집 모드",
+  markdownOpenRead: "읽기 모드",
   settingsToolsGroup: "도구",
   settingsMdTypingGroup: "입력",
   viewModeLabel: "편집 보기",
@@ -1416,6 +1421,9 @@ ${AI_NAME}에게 주는 글쓰기 지침으로, 모든 문서에 적용됩니다
   confirmTreeTrashLabel: "파일 트리의 파일을 휴지통으로 옮기기 전에 묻기",
   showHiddenFilesLabel: "숨김 파일과 폴더 표시",
   showHiddenFilesHint: "이름이 .으로 시작하는 항목. 파일 트리에만 표시됩니다.",
+  twoLineFileNamesLabel: "파일 이름을 두 줄로 표시",
+  twoLineFileNamesHelp:
+    "긴 이름은 잘리지 않고 둘째 줄로 넘어가며, 각 행의 높이는 두 줄이 됩니다.",
   autosaveLabel: "자동 저장",
   settingsFileSummary: "앱 설정과 AI 기록을 가져오거나 내보냅니다",
   settingsFileExport: "내보내기…",

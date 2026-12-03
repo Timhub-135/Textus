@@ -680,6 +680,11 @@ export default {
   settingsSearchNoMatches: "没有匹配的设置。",
   settingsViewGroup: "视图",
   settingsMdDisplayGroup: "显示",
+  markdownOpenModeLabel: "Markdown 文件的打开方式",
+  markdownOpenModeHelp:
+    "阅读模式会以只读方式打开文件；标题栏上的锁可以允许修改，这个选择会按文件记住。",
+  markdownOpenEdit: "编辑模式",
+  markdownOpenRead: "阅读模式",
   settingsToolsGroup: "工具",
   settingsMdTypingGroup: "输入",
   viewModeLabel: "编辑视图",
@@ -1359,6 +1364,9 @@ export default {
   confirmTreeTrashLabel: "文件树里的文件移到废纸篓前先询问",
   showHiddenFilesLabel: "显示隐藏的文件和文件夹",
   showHiddenFilesHint: "名称以 . 开头。只有文件树会列出它们。",
+  twoLineFileNamesLabel: "文件名分两行显示",
+  twoLineFileNamesHelp:
+    "长文件名会折到第二行，而不是被截断；这样每一行的高度都会翻倍。",
   autosaveLabel: "自动保存",
   settingsFileSummary: "导入/导出软件的设置以及 AI 历史记录",
   settingsFileExport: "导出…",

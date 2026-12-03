@@ -12,6 +12,28 @@
   user-select: none;
 }
 
+/* Settings' two-line names: a long name wraps to a second line, cut there,
+   instead of one cut-off line. Every row is as tall as two lines - so the
+   room a folder's undrawn rows reserve (TreeRowsInSight: one row height) and
+   the sticky folder rows' steps stay even. */
+.file-tree[data-two-line-names] {
+  --tree-row-h: max(52px, calc(2.7em + 8px));
+}
+
+.file-tree[data-two-line-names] .tree-row {
+  white-space: normal;
+}
+
+.file-tree[data-two-line-names] .tree-label {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .tree-main {
   display: flex;
   flex: 1;

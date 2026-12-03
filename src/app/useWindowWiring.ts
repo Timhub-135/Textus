@@ -122,6 +122,7 @@ function useWhatOpens(input: WiringInput) {
     openFile,
     replaceTabWithFile: docs.replaceTabWithFile,
     restoreCarets: settings.restoreSessionOnStartup,
+    markdownDefaultRead: settings.markdownOpenMode === "read",
     launchStartPage: launchesStartPage(settings),
     startTutorial: tutorial.start,
     stopTutorial: tutorial.exit,

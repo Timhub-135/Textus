@@ -128,6 +128,7 @@ function useOpening(
     tabState,
     dialogFilters,
     restoreCarets: settings.restoreSessionOnStartup,
+    markdownDefaultRead: settings.markdownOpenMode === "read",
     t,
     onWordDocumentOpened: shell.wordImported.opened,
   });

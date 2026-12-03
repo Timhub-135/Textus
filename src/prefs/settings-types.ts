@@ -14,6 +14,7 @@ import {
   type PdfTextScale,
   type EmbedDisplay,
   type ViewMode,
+  type MarkdownOpenMode,
   type ProxyType,
   type FormatBarSide,
   type UiTextScale,
@@ -184,6 +185,10 @@ export interface Settings {
   zoomTogether: boolean;
   /** The view every document is in, in every window. */
   viewMode: ViewMode;
+  /** A Markdown document opens to write in, or read-only (reading mode):
+   *  per file, a choice made by hand in the title bar's padlock wins
+   *  (document/read-only.ts). */
+  markdownOpenMode: MarkdownOpenMode;
   /** Zen mode in every window. */
   zenMode: boolean;
   contentWidth: ContentWidth;
@@ -301,6 +306,9 @@ export interface Settings {
   /** The file tree lists names starting with a dot (and, on Windows, files
    *  marked hidden), drawn muted. Search and the link index never read them. */
   showHiddenFiles: boolean;
+  /** The file tree gives a long name a second line instead of a cut-off
+   *  one; every row is then two lines tall (files/FileTree.css). */
+  twoLineFileNames: boolean;
   /** Export as PDF numbers each page in its bottom margin. */
   pdfPageNumbers: boolean;
   /** The paper, margins and text size a PDF export prints with. */
@@ -403,6 +411,7 @@ export const DEFAULT_SETTINGS: Settings = {
   formatBarSide: "top",
   zoomTogether: false,
   viewMode: "rich",
+  markdownOpenMode: "edit",
   zenMode: false,
   contentWidth: "auto",
   firstLineIndent: false,
@@ -445,6 +454,7 @@ export const DEFAULT_SETTINGS: Settings = {
   confirmTreeCopy: true,
   confirmTreeTrash: true,
   showHiddenFiles: false,
+  twoLineFileNames: false,
   pdfPageNumbers: false,
   pdfPaper: "a4",
   pdfMargin: "normal",

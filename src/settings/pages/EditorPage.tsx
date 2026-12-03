@@ -14,6 +14,7 @@ import {
   type PdfTextScale,
   type SingleTildeMode,
   type SingleNewlineMode,
+  type MarkdownOpenMode,
 } from "../../prefs/settings-values";
 import { AdvancedFold, SettingRow, ToggleRow } from "../sections/controls";
 import { ImageStorageSection } from "../sections/images";
@@ -61,6 +62,24 @@ export function EditTextPage({ t, settings, setSettings }: SettingsPageProps) {
         )}
       </SettingsGroup>
       <SettingsGroup title={t.settingsMdDisplayGroup}>
+        <SettingRow
+          label={t.markdownOpenModeLabel}
+          help={t.markdownOpenModeHelp}
+        >
+          <Select
+            className="settings-select"
+            aria-label={t.markdownOpenModeLabel}
+            value={settings.markdownOpenMode}
+            onChange={(e) =>
+              setSettings({
+                markdownOpenMode: e.target.value as MarkdownOpenMode,
+              })
+            }
+          >
+            <option value="edit">{t.markdownOpenEdit}</option>
+            <option value="read">{t.markdownOpenRead}</option>
+          </Select>
+        </SettingRow>
         <ToggleRow
           label={t.enableMathLabel}
           checked={settings.enableMath}

@@ -137,6 +137,7 @@ async function restore(
       openFile,
       replaceTabWithFile,
       restoreCarets,
+      markdownDefaultRead: false,
       launchStartPage,
       startTutorial: vi.fn(),
       stopTutorial: vi.fn(),

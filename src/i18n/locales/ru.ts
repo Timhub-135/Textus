@@ -820,6 +820,11 @@ export default {
   settingsSearchNoMatches: "Нет подходящих настроек.",
   settingsViewGroup: "Вид",
   settingsMdDisplayGroup: "Отображение",
+  markdownOpenModeLabel: "Режим открытия файлов Markdown",
+  markdownOpenModeHelp:
+    "Режим чтения открывает их только для чтения; замок в строке заголовка разрешает изменения, и этот выбор запоминается для файла.",
+  markdownOpenEdit: "Режим правки",
+  markdownOpenRead: "Режим чтения",
   settingsToolsGroup: "Инструменты",
   settingsMdTypingGroup: "Ввод",
   viewModeLabel: "Режим правки",
@@ -1562,6 +1567,9 @@ export default {
   showHiddenFilesLabel: "Показывать скрытые файлы и папки",
   showHiddenFilesHint:
     "Имена, начинающиеся с точки. Их показывает только дерево файлов.",
+  twoLineFileNamesLabel: "Показывать имена файлов в две строки",
+  twoLineFileNamesHelp:
+    "Длинное имя переносится на вторую строку, а не обрезается; высота каждой строки удваивается.",
   autosaveLabel: "Сохранять автоматически",
   settingsFileSummary: "Импорт и экспорт настроек приложения и истории ИИ",
   settingsFileExport: "Экспортировать…",

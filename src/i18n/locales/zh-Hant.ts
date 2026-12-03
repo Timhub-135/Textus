@@ -681,6 +681,11 @@ export default {
   settingsSearchNoMatches: "沒有符合的設定。",
   settingsViewGroup: "檢視",
   settingsMdDisplayGroup: "顯示",
+  markdownOpenModeLabel: "Markdown 檔案的開啟方式",
+  markdownOpenModeHelp:
+    "閱讀模式會以唯讀方式開啟檔案；標題列上的鎖可以允許修改，這個選擇會依檔案記住。",
+  markdownOpenEdit: "編輯模式",
+  markdownOpenRead: "閱讀模式",
   settingsToolsGroup: "工具",
   settingsMdTypingGroup: "輸入",
   viewModeLabel: "編輯檢視",
@@ -1361,6 +1366,9 @@ export default {
   confirmTreeTrashLabel: "檔案樹裡的檔案移到垃圾桶前先詢問",
   showHiddenFilesLabel: "顯示隱藏的檔案和資料夾",
   showHiddenFilesHint: "名稱以 . 開頭。只有檔案樹會列出它們。",
+  twoLineFileNamesLabel: "檔名分兩行顯示",
+  twoLineFileNamesHelp:
+    "過長的檔名會折到第二行，而不是被截斷；這樣每一列的高度都會加倍。",
   autosaveLabel: "自動儲存",
   settingsFileSummary: "匯入/匯出軟體的設定以及 AI 歷史紀錄",
   settingsFileExport: "匯出…",

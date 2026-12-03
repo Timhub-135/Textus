@@ -133,6 +133,12 @@ export function GeneralPage({ t, settings, setSettings }: SettingsPageProps) {
           checked={settings.showHiddenFiles}
           onChange={(v) => setSettings({ showHiddenFiles: v })}
         />
+        <ToggleRow
+          label={t.twoLineFileNamesLabel}
+          help={t.twoLineFileNamesHelp}
+          checked={settings.twoLineFileNames}
+          onChange={(v) => setSettings({ twoLineFileNames: v })}
+        />
       </SettingsGroup>
 
       {/* A desktop's own: the phone has no windows to close, no default

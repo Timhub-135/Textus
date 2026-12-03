@@ -51,6 +51,8 @@ import {
   LETTER_SPACING_BY,
   PANDOC_ARGS_FORMATS,
   AI_PROVIDERS,
+  MARKDOWN_OPEN_MODES,
+  type MarkdownOpenMode,
 } from "./settings-values";
 
 /** Saved settings read back whole: a missing, ill-typed or unknown value
@@ -202,6 +204,11 @@ function readSettings(parsed: Raw | null): Settings {
       mcpServers: normaliseMcpServers(parsed.mcpServers),
       providerAddresses: addressesOf(parsed.providerAddresses),
       pandocArgs: pandocArgs(parsed.pandocArgs),
+      markdownOpenMode: MARKDOWN_OPEN_MODES.includes(
+        parsed.markdownOpenMode as MarkdownOpenMode,
+      )
+        ? (parsed.markdownOpenMode as MarkdownOpenMode)
+        : DEFAULT_SETTINGS.markdownOpenMode,
       creations: storedCreations(parsed.creations),
       plugins: isRecord(parsed.plugins)
         ? (Object.fromEntries(

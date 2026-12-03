@@ -80,7 +80,7 @@ export function FileTree({
   onCloseFolder,
   onEntryMoved,
 }: FileTreeProps) {
-  const { t, setSettings } = useSettings();
+  const { t, settings, setSettings } = useSettings();
   const { treeRef, onTreeKey, selection, picking, onRowPick } =
     useTreeSelection(root, activePath);
   const view = useTreeView(folder ?? root, root, treeRef);
@@ -212,6 +212,9 @@ export function FileTree({
           <RenameProvider value={edits.renameShared}>
             <div
               className={`file-tree${drag ? " file-tree-dragging" : ""}${picking ? " file-tree-picking" : ""}`}
+              // Settings' two-line names: every row as tall as two, so the
+              // room TreeRowsInSight reserves for rows not drawn stays even.
+              data-two-line-names={settings.twoLineFileNames || undefined}
             >
               <div className="tree-main">
                 <div className="tree-toolbar">

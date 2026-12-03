@@ -348,6 +348,18 @@ describe("the AI services this build offers", () => {
   });
 });
 
+describe("how Markdown opens", () => {
+  it("falls back to editing for a mode it doesn't know", () => {
+    expect(
+      normaliseSettings({ markdownOpenMode: "read" }).markdownOpenMode,
+    ).toBe("read");
+    expect(
+      normaliseSettings({ markdownOpenMode: "print" }).markdownOpenMode,
+    ).toBe("edit");
+    expect(normaliseSettings({}).markdownOpenMode).toBe("edit");
+  });
+});
+
 describe("language", () => {
   it("falls back to English for a language it doesn't know", () => {
     expect(normaliseSettings({ language: "it" }).language).toBe("en");

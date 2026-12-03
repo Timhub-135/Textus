@@ -25,6 +25,7 @@ import {
 } from "../plugins/store/plugin-lookup";
 import { basename } from "../utils/path";
 import { isDocumentName, textFileOf } from "../files/document-name";
+import { keptReadOnly, openReadOnly } from "../document/read-only";
 import { documentPathOf } from "../files/folder-documents";
 import { placeOnArrival } from "../engine/layout/store";
 import { besideOrSay, openBesideOrSay } from "./menu/split-here";
@@ -140,12 +141,21 @@ export function useFileOpening(opts: {
   dialogFilters: { textFilter: string; wordFilter: string; allFilter: string };
   /** Whether reopening a document goes to its last caret. */
   restoreCarets: boolean;
+  /** Settings: Markdown opens read-only (reading mode) unless a file was
+   *  left the other way. */
+  markdownDefaultRead: boolean;
   t: Strings;
   /** A Word document was opened as a new document. */
   onWordDocumentOpened: (path: string) => void;
 }) {
-  const { tabState, dialogFilters, restoreCarets, t, onWordDocumentOpened } =
-    opts;
+  const {
+    tabState,
+    dialogFilters,
+    restoreCarets,
+    t,
+    onWordDocumentOpened,
+    markdownDefaultRead,
+  } = opts;
   const { tabsRef, liveTabs, setTabs, activeTabId, setActiveTabId, updateTab } =
     tabState;
 
@@ -230,12 +240,20 @@ export function useFileOpening(opts: {
         // whatever the window's view, read-only unless a plugin's textFiles
         // takes its type.
         ...(textFileOf(path) && { sourceMode: true, splitView: false }),
-        ...(!asDocument && textFileOf(path)?.claimed === false
-          ? { readOnly: true }
-          : {}),
+        // A file the writer left read-only or editable opens so again;
+        // one they never chose opens as Settings says Markdown opens
+        // (reading mode unless changed). Text that isn't Markdown is
+        // read-only unless a plugin's textFiles takes its type.
+        readOnly:
+          (!asDocument && textFileOf(path)?.claimed === false) ||
+          openReadOnly(
+            keptReadOnly(path),
+            isDocumentName(basename(path)),
+            markdownDefaultRead,
+          ),
       };
     },
-    [t, onWordDocumentOpened],
+    [t, onWordDocumentOpened, markdownDefaultRead],
   );
 
   const { opened, justOpened } = useJustOpened(tabsRef);

@@ -21,6 +21,10 @@ export const AI_PROVIDERS: readonly AiProvider[] = ["deepseek", "moonshot"];
 /** How wide the text column runs: "auto" widens with the window, "standard"
  *  keeps the classic fixed measure, "full" uses the whole pane. */
 export type ContentWidth = "auto" | "standard" | "full";
+/** How a Markdown document opens: to write in, or read-only (View's reading
+ *  mode), unless the file was left the other way by hand. */
+export type MarkdownOpenMode = "edit" | "read";
+export const MARKDOWN_OPEN_MODES: MarkdownOpenMode[] = ["edit", "read"];
 export type ImageAlign = "center" | "left";
 /** How an ![[embed]] of a note shows: its content, or a card to open it by. */
 export type EmbedDisplay = "expand" | "card";

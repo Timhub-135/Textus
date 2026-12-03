@@ -777,6 +777,11 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   settingsSearchNoMatches: "Keine Einstellung passt.",
   settingsViewGroup: "Ansicht",
   settingsMdDisplayGroup: "Anzeige",
+  markdownOpenModeLabel: "Markdown-Dateien öffnen im",
+  markdownOpenModeHelp:
+    "Der Lesemodus öffnet sie schreibgeschützt; das Schloss in der Titelleiste erlaubt Änderungen, und die Wahl wird pro Datei gemerkt.",
+  markdownOpenEdit: "Bearbeitungsmodus",
+  markdownOpenRead: "Lesemodus",
   settingsToolsGroup: "Werkzeuge",
   settingsMdTypingGroup: "Eingabe",
   viewModeLabel: "Bearbeitungsansicht",
@@ -1509,6 +1514,9 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   showHiddenFilesLabel: "Versteckte Dateien und Ordner anzeigen",
   showHiddenFilesHint:
     "Namen, die mit einem Punkt beginnen. Nur der Dateibaum zeigt sie.",
+  twoLineFileNamesLabel: "Dateinamen in zwei Zeilen anzeigen",
+  twoLineFileNamesHelp:
+    "Ein langer Name bricht in eine zweite Zeile um, statt abgeschnitten zu werden; jede Zeile ist dann doppelt so hoch.",
   autosaveLabel: "Automatisch speichern",
   settingsFileSummary:
     "Einstellungen der App und den KI-Verlauf importieren oder exportieren",

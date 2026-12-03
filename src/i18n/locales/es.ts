@@ -812,6 +812,11 @@ para usar una.
   settingsSearchNoMatches: "Ningún ajuste coincide.",
   settingsViewGroup: "Visualización",
   settingsMdDisplayGroup: "Visualización",
+  markdownOpenModeLabel: "Abrir archivos Markdown en",
+  markdownOpenModeHelp:
+    "El modo lectura los abre en solo lectura; el candado de la barra de título permite hacer cambios, y esa elección se recuerda para el archivo.",
+  markdownOpenEdit: "Modo edición",
+  markdownOpenRead: "Modo lectura",
   settingsToolsGroup: "Herramientas",
   settingsMdTypingGroup: "Escritura",
   viewModeLabel: "Vista de edición",
@@ -1550,6 +1555,9 @@ para usar una.
   showHiddenFilesLabel: "Mostrar archivos y carpetas ocultos",
   showHiddenFilesHint:
     "Nombres que empiezan por un punto. Solo los muestra el árbol de archivos.",
+  twoLineFileNamesLabel: "Mostrar los nombres de archivo en dos líneas",
+  twoLineFileNamesHelp:
+    "Un nombre largo pasa a una segunda línea en lugar de cortarse; cada fila ocupa así dos líneas.",
   autosaveLabel: "Guardar automáticamente",
   settingsFileSummary:
     "Importa o exporta los ajustes de la app y el historial de IA",

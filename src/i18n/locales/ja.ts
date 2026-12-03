@@ -730,6 +730,11 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   settingsSearchNoMatches: "一致する設定はありません。",
   settingsViewGroup: "表示",
   settingsMdDisplayGroup: "表示",
+  markdownOpenModeLabel: "Markdown ファイルを開くモード",
+  markdownOpenModeHelp:
+    "閲覧モードでは読み取り専用で開きます。タイトルバーの鍵で変更を許可でき、その選択はファイルごとに記憶されます。",
+  markdownOpenEdit: "編集モード",
+  markdownOpenRead: "閲覧モード",
   settingsToolsGroup: "ツール",
   settingsMdTypingGroup: "入力",
   viewModeLabel: "編集ビュー",
@@ -1431,6 +1436,9 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   showHiddenFilesLabel: "隠しファイルとフォルダーを表示",
   showHiddenFilesHint:
     "名前が . で始まるもの。表示されるのはファイルツリーだけです。",
+  twoLineFileNamesLabel: "ファイル名を 2 行で表示",
+  twoLineFileNamesHelp:
+    "長い名前は途中で切られずに 2 行目に折り返され、各行の高さは 2 行分になります。",
   autosaveLabel: "自動保存",
   settingsFileSummary: "アプリの設定と AI の履歴を読み込み／書き出します",
   settingsFileExport: "書き出す…",

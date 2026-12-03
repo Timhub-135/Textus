@@ -797,6 +797,11 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   settingsSearchNoMatches: "Nenhum ajuste corresponde.",
   settingsViewGroup: "Visualização",
   settingsMdDisplayGroup: "Exibição",
+  markdownOpenModeLabel: "Abrir arquivos Markdown em",
+  markdownOpenModeHelp:
+    "O modo leitura os abre como somente leitura; o cadeado na barra de título permite alterações, e essa escolha fica guardada para o arquivo.",
+  markdownOpenEdit: "Modo edição",
+  markdownOpenRead: "Modo leitura",
   settingsToolsGroup: "Ferramentas",
   settingsMdTypingGroup: "Digitação",
   viewModeLabel: "Vista de edição",
@@ -1533,6 +1538,9 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   showHiddenFilesLabel: "Mostrar arquivos e pastas ocultos",
   showHiddenFilesHint:
     "Nomes que começam com um ponto. Só a árvore de arquivos os mostra.",
+  twoLineFileNamesLabel: "Mostrar nomes de arquivo em duas linhas",
+  twoLineFileNamesHelp:
+    "Um nome longo quebra para uma segunda linha em vez de ser cortado; com isso, a altura de cada linha dobra.",
   autosaveLabel: "Salvar automaticamente",
   settingsFileSummary:
     "Importe ou exporte as configurações do app e o histórico de IA",

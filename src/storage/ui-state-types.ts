@@ -66,6 +66,10 @@ export interface UiState {
   fileTreeHidden: string;
   /** The documents left read-only (View › Read Only), by path. */
   readOnlyPaths: string[];
+  /** The documents left editable by hand while Settings has Markdown
+   *  open read-only: a file's own choice wins over the setting
+   *  (document/read-only.ts). */
+  editablePaths: string[];
   /** Documents pinned in their row, by path (document/pinned.ts). */
   pinnedPaths: string[];
   /** Files Textus AI left something in, by path: revisions waiting, a file
